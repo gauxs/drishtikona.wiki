@@ -1,6 +1,9 @@
 ## Overview
 To understand the approach let’s consider the diagram. We have two Global overlay router one each in India and America. These two global routers are connected via undersea cable. Then we have Zonal overlay routers representing a zone in the country, all zonal overlay router traffic goes out to global routers via regional overlay gateway. As we know that latency in ideal conditions is high between continents compared to regions.
 
+<img src="https://user-images.githubusercontent.com/5405553/160522527-7584f872-bf35-4fdc-bb30-3fbb4e79af66.png" width="1000" height="700">
+
+
 Let’s consider an example where a meeting(Meeting A) is happening whose partic- ipants are in India and America, 50 in both in total 100 participants. Each of the participants are connected to nearest zonal overlay router. When meeting occurs every participants video frames/packets must reach every other participants. So for Meeting A, a single video frame from 1 participant will have 99 destination and this will be true for each participant.
 
 Assumptions:

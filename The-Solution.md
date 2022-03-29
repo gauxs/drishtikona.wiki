@@ -22,3 +22,5 @@ Before understanding process flow below is a brief information about modules:
   4. MemCachedDB: These will be used for storing instance state for use cases like failover. This can also be used as pub/sub mechanism to broadcast configuration messages. For more details, refer Appendix C
 
 ## System Overview Diagram
+![image-001](https://user-images.githubusercontent.com/5405553/160524767-7bc06ead-e999-49b0-acef-c8fdab3f74f7.jpg)
+

@@ -21,9 +21,13 @@ Before understanding process flow below is a brief information about modules:
 
   4. MemCachedDB: These will be used for storing instance state for use cases like failover. This can also be used as pub/sub mechanism to broadcast configuration messages. For more details, refer Appendix C
 
-## System Overview Diagram
+### System Overview Diagram
 ![image-001](https://user-images.githubusercontent.com/5405553/160524767-7bc06ead-e999-49b0-acef-c8fdab3f74f7.jpg)
 
-## Infrastructure Elements Overview
+### Infrastructure Elements Overview
 ![image-002](https://user-images.githubusercontent.com/5405553/160524858-7a9249a5-ee98-4553-889c-a2d7022fa86c.jpg)
+
+## Process Flow
+### Global router initialization
+![image-003](https://user-images.githubusercontent.com/5405553/160525018-1f8a5386-c52d-432a-9ba5-b1c8415825a9.jpg)
 

@@ -36,3 +36,8 @@ Before understanding process flow below is a brief information about modules:
 
 ### ClientConnector Initialization
 ![image-005](https://user-images.githubusercontent.com/5405553/160525175-6dc738bf-e0a1-46e4-b837-4d573589864d.jpg)
+
+### Meeting: Hosting
+![image-006](https://user-images.githubusercontent.com/5405553/160525257-b6a0f9ee-3711-4f51-a896-73468aa57715.jpg)
+
+Consider a scenario where an user in America wants to host a meeting MEETING-1 (represented with green circles). Following sequence of events will be triggered when a meeting is hosted:

@@ -85,3 +85,22 @@ Continuing from Meeting: Joining Scenario 1 process flow, consider a user in Eur
 - When packet reaches Europe global router it looks up in Global Overlay Database and finds multiple global router providing Meeting-1 packets. At this point Europe global router can pick the nearest(least latency) global router providing Meeting-1 packets. But Europe global router will forward a copy of each packet(from European user) to both America and India global router.
 
 **NOTE:** This can be improved by using a multicast convergence algorithm explained later.
+
+### Process Flow - Router Forwarding
+![image-009](https://user-images.githubusercontent.com/5405553/160526291-ecace37e-1239-4516-8b56-8c85c09fd28c.jpg)
+
+## Key Technologies
+Below are the technologies which will be used in our solution:
+- Cloud Infrastructure Provider: Amazon Web Services
+
+- Third Party Cloud Technologies: AWS Route-53
+
+- Load Balancer: Nginx Load Balancer
+
+- DataBase: SQL, Redis, DynamoDB
+
+- Protocols: TCP, UDP, SRT, HTTP/HTTPs, iBGP
+
+- Containers: MPEGTS
+
+- Algorithm: AES-CTR (Encryption), H.264 & G.722 (Codec)

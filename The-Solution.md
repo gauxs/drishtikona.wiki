@@ -1,4 +1,4 @@
-Solution type is completely **Software **based.
+Solution type is completely **Software** based.
 
 ## Solution Overview
 Before understanding process flow below is a brief information about modules:

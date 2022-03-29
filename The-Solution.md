@@ -43,8 +43,13 @@ Before understanding process flow below is a brief information about modules:
 Consider a scenario where an user in America wants to host a meeting MEETING-1 (represented with green circles). Following sequence of events will be triggered when a meeting is hosted:
 Client manager wants to connect to nearest Client connector.
 - A DNS request is sent to Amazon Route-53 to identify nearest load-balancer for this user.
+
 - Request is sent to load balancer. Load balancer identifies Client connector instance which will serve this request. Load balance will use round-robin to distribute load, we can change the algorithm according to our needs.
+
 - Client connector establishes a connection channel with client manager and starts receiving streaming packets. The packets are sent to nearest zonal router for forwarding.
+
 - Zonal router after receiving the packets looks up in routing table to identify if neighboring zonal router needs this meeting packets. It also then looks up in zonal overlay database to identify if any zonal router supports same meeting id. Regardless, zonal router always forwards a packet it received to regional GW towards global overlay router. This zonal router marks itself as **supporting meeting-1** and publishes this info into **zonal overlay database**.
+
 - Regional routers are always connected with global overlay router and forwards this packet to global overlay router. This regional GW marks itself as **supporting meeting-1** and publishes this info into **zonal overlay database**.
+
 - Global overlay router after receiving the packets looks up in local routing table and global overlay database for any global router supporting this meeting ID. As shown none of the router supports this meeting id hence these packets gets dropped by global overlay router. This global overlay router marks itself as **supporting meeting-1** and publishes this info into **global overlay database**.

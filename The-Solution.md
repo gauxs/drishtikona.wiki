@@ -31,3 +31,8 @@ Before understanding process flow below is a brief information about modules:
 ### Global router initialization
 ![image-003](https://user-images.githubusercontent.com/5405553/160525018-1f8a5386-c52d-432a-9ba5-b1c8415825a9.jpg)
 
+### Regional GW/Zonal Router Initialization
+![image-004](https://user-images.githubusercontent.com/5405553/160525089-0e480f35-1414-450b-8472-8f5e1f0bcacf.jpg)
+
+### ClientConnector Initialization
+![image-005](https://user-images.githubusercontent.com/5405553/160525175-6dc738bf-e0a1-46e4-b837-4d573589864d.jpg)

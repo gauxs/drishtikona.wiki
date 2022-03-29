@@ -104,3 +104,56 @@ Below are the technologies which will be used in our solution:
 - Containers: MPEGTS
 
 - Algorithm: AES-CTR (Encryption), H.264 & G.722 (Codec)
+
+## Solution Capabilities and Features & Specifications
+It is responsive solution. It will provide following user perspective features:
+- Accessible from anywhere on any device
+
+- Provides end to end secure communication
+
+- One to one and Group meeting support
+
+- Support both Audio and Video options
+
+- Support audio/video recording, screen/file sharing and closed captioning with multilingualism
+
+- Support for both browser and app based interface
+
+- Support for sign-in and non-sign-in options to join a conference
+
+- Support advanced scheduling of the meeting
+
+- Provide message chat with one to one and group communication
+
+- Provide both High/low definition video resolutions and audio quality
+
+- Capability to host multiple concurrent conferences with multiple participants in each conference
+
+## Interoperability with existing technologies
+Yes, our solution will use existing market technologies for fast productivity, better secu-
+rity and to avoid errors. Our service will host on third party vendor’s cloud infrastruc-
+ture.
+
+## Scalability
+Our solution is highly scalable. Our solution is based on horizontal scaling. We are using load balancer to handle high volume of traffic.
+1. Increment in number of Users:
+   1. Load Balancer resides in between ClientManger and ClientConnector module.
+   2. Increasing the user’s request, Load Balancer will redirect the request to the off loaded ClientConnector instance.
+   3. According to the need, we can spawn/kill any number of ClientConnector modules.
+
+2. Enlargement of regions/zones:
+   1. In between OverlayRouter and ClientConnector module, there are load balancer to handle high traffic.
+
+## Resource Requirement & Management
+- We will use medium AWS EC2 instance for global overlay routers.
+- We will use small AWS EC2 instance for regional GW/zonal routers.
+- We will use AWS EC2 spot instance for client connector.
+
+## Platform Dependence
+Our solution is independent to any platform. It will support all existing Operating Systems (Android, iOS, Linux, Window, macOS).
+
+## Risk Mitigated/Reduced
+- User Authentication via OAUTH tokens
+- Each Meeting is password protected to avoid spurious entity
+- Every packet has end to end AES-CTR encryption to avoid any malicious attack in between.
+- Deployed Overlay Router cloud instance follows standard security deployment protocol

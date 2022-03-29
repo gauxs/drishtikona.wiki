@@ -20,3 +20,5 @@ Before understanding process flow below is a brief information about modules:
   3. LoadBalancer: Divides loads evenly among instances of the same service.
 
   4. MemCachedDB: These will be used for storing instance state for use cases like failover. This can also be used as pub/sub mechanism to broadcast configuration messages. For more details, refer Appendix C
+
+## System Overview Diagram

@@ -2,26 +2,21 @@ Solution type is completely **Software **based.
 
 ## Solution Overview
 Before understanding process flow below is a brief information about modules:
-- ClientManager: It sits in users device and is responsible for establishing communication between user and ClientConnector. For more details, refer Appendix A
+- **ClientManager**: It sits in users device and is responsible for establishing communication between user and ClientConnector. For more details, refer Appendix A
 
-- ClientConnector: It is responsible for maintaining connections with user and pass traffic to zonal overlay routers. It is spawned in Amazon spot EC2 instance. For more details, refer Appendix D
+- **ClientConnector**: It is responsible for maintaining connections with user and pass traffic to zonal overlay routers. It is spawned in Amazon spot EC2 instance. For more details, refer Appendix D
 
-- ZonalOverlayRouter: These are application router running BGP and Multicast algorithm. It maintains a routing table with other zonal overlay routers and regional overlay gateway which belong to only that region. For more details, refer Appendix E
+- **ZonalOverlayRouter**: These are application router running BGP and Multicast algorithm. It maintains a routing table with other zonal overlay routers and regional overlay gateway which belong to only that region. For more details, refer Appendix E
 
-- RegionalOverlayGateway: Same as ZonalOverlayRouter except that it sits as the next hop for GlobalOverlayRouter. It acts as an entry point of traffic to that region and take part in routing algorithm with ZonalOverlayRouter. For more details, refer Appendix E
+- **RegionalOverlayGateway**: Same as ZonalOverlayRouter except that it sits as the next hop for GlobalOverlayRouter. It acts as an entry point of traffic to that region and take part in routing algorithm with ZonalOverlayRouter. For more details, refer Appendix E
 
-- GlobalOverlayRouter: Same as ZonalOverlayRouter but runs at a global level supports BGP and multicast routing algorithm. For more details, refer Appendix E
+- **GlobalOverlayRouter**: Same as ZonalOverlayRouter but runs at a global level supports BGP and multicast routing algorithm. For more details, refer Appendix E
 
-- Infrastructure:
+- **Infrastructure**:
   1. Amazon Route-53: A DNS resolver resolving to the nearest running instance based on latency.
 
-2. Service registry: New instances which comes up as part of auto scaling
-register to this service. This service in turn inform others of the existence of
-new instance.
-3. LoadBalancer: Divides loads evenly among instances of the same service.
-4. MemCachedDB: These will be used for storing instance state for use cases
+  2. Service registry: New instances which comes up as part of auto scaling register to this service. This service in turn inform others of the existence of new instance.
 
-like failover. This can also be used as pub/sub mechanism to broadcast con-
-figuration messages.
+  3. LoadBalancer: Divides loads evenly among instances of the same service.
 
-For more details, refer Appendix C
+  4. MemCachedDB: These will be used for storing instance state for use cases like failover. This can also be used as pub/sub mechanism to broadcast configuration messages. For more details, refer Appendix C

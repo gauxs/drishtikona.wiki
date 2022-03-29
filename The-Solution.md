@@ -53,3 +53,47 @@ Client manager wants to connect to nearest Client connector.
 - Regional routers are always connected with global overlay router and forwards this packet to global overlay router. This regional GW marks itself as **supporting meeting-1** and publishes this info into **zonal overlay database**.
 
 - Global overlay router after receiving the packets looks up in local routing table and global overlay database for any global router supporting this meeting ID. As shown none of the router supports this meeting id hence these packets gets dropped by global overlay router. This global overlay router marks itself as **supporting meeting-1** and publishes this info into **global overlay database**.
+
+### Meeting: Join Scenario-I
+![image-007](https://user-images.githubusercontent.com/5405553/160525809-cd040549-236c-4def-8c1d-0f9df62a4ceb.jpg)
+
+Continuing from Meeting: Hosting process flow, consider a user in India wants to
+join Meeting-1. Following set of events will occur:
+• Client manager wants to connect to nearest Client connector.
+• A DNS request is sent to Amazon Route-53 to identify nearest load-balancer for
+this user.
+
+15
+
+• Request is sent to load balancer. Load balancer identifies Client connector instance
+which will serve this request. Load balance will use round-robin to distribute load,
+we can change the algorithm according to our needs.
+• Client connector establishes a connection channel with client manager and starts
+receiving streaming packets. The packets are sent to nearest zonal router for
+forwarding.
+• Zonal router after receiving the packets looks up in routing table to identify if
+neighboring zonal router needs this meeting packets. It also then looks up in zonal
+
+overlay database to identify if any zonal router supports same meeting id. Re-
+gardless, zonal router always forwards a packet it received to regional GW towards
+
+global overlay router. This zonal router marks itself as supporting meeting-1
+and publishes this info into zonal overlay database.
+• Regional routers are always connected with global overlay router and forwards this
+packet to global overlay router. This regional GW marks itself as supporting
+meeting-1 and publishes this info into zonal overlay database.
+• Global overlay router after receiving the packets looks up in local routing table and
+global overlay database for any global router supporting this meeting ID. As shown
+America global router supports Meeting-1 hence India global router will look in
+its routing table to decide which neighbor to transfer this traffic. This neighbor
+will be decided using All pair shortest algorithm. In this case the destination is
+
+direct neighbor. India global overlay router marks itself as supporting meeting-
+1 and publishes this info into global overlay database.
+
+• As India global router publishes that it supports Meeting-1 America global router
+starts forwarding Meeting-1 packets it was receiving from its regional gateway.
+• Steps 9, 10, 11, 12 depicts the packets being received by American host from
+participant of Indian user.
+• Steps 6, 5, 4, 3, 1 depicts the packets being received by Indian participant from
+American host.

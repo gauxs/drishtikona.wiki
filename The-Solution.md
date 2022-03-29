@@ -92,41 +92,25 @@ Continuing from Meeting: Joining Scenario 1 process flow, consider a user in Eur
 ## Key Technologies
 Below are the technologies which will be used in our solution:
 - Cloud Infrastructure Provider: Amazon Web Services
-
 - Third Party Cloud Technologies: AWS Route-53
-
 - Load Balancer: Nginx Load Balancer
-
 - DataBase: SQL, Redis, DynamoDB
-
 - Protocols: TCP, UDP, SRT, HTTP/HTTPs, iBGP
-
 - Containers: MPEGTS
-
 - Algorithm: AES-CTR (Encryption), H.264 & G.722 (Codec)
 
 ## Solution Capabilities and Features & Specifications
 It is responsive solution. It will provide following user perspective features:
 - Accessible from anywhere on any device
-
 - Provides end to end secure communication
-
 - One to one and Group meeting support
-
 - Support both Audio and Video options
-
 - Support audio/video recording, screen/file sharing and closed captioning with multilingualism
-
 - Support for both browser and app based interface
-
 - Support for sign-in and non-sign-in options to join a conference
-
 - Support advanced scheduling of the meeting
-
 - Provide message chat with one to one and group communication
-
 - Provide both High/low definition video resolutions and audio quality
-
 - Capability to host multiple concurrent conferences with multiple participants in each conference
 
 ## Interoperability with existing technologies

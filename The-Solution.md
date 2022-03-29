@@ -24,3 +24,6 @@ Before understanding process flow below is a brief information about modules:
 ## System Overview Diagram
 ![image-001](https://user-images.githubusercontent.com/5405553/160524767-7bc06ead-e999-49b0-acef-c8fdab3f74f7.jpg)
 
+## Infrastructure Elements Overview
+![image-002](https://user-images.githubusercontent.com/5405553/160524858-7a9249a5-ee98-4553-889c-a2d7022fa86c.jpg)
+

@@ -54,7 +54,7 @@ Client manager wants to connect to nearest Client connector.
 
 - Global overlay router after receiving the packets looks up in local routing table and global overlay database for any global router supporting this meeting ID. As shown none of the router supports this meeting id hence these packets gets dropped by global overlay router. This global overlay router marks itself as **supporting meeting-1** and publishes this info into **global overlay database**.
 
-### Meeting: Join Scenario-I
+### Meeting: Join Scenario - I
 ![image-007](https://user-images.githubusercontent.com/5405553/160525809-cd040549-236c-4def-8c1d-0f9df62a4ceb.jpg)
 
 Continuing from Meeting: Hosting process flow, consider a user in India wants to join Meeting-1. Following set of events will occur:
@@ -76,3 +76,12 @@ Continuing from Meeting: Hosting process flow, consider a user in India wants to
 
 - Steps 9, 10, 11, 12 depicts the packets being received by American host from participant of Indian user.
 - Steps 6, 5, 4, 3, 1 depicts the packets being received by Indian participant from American host.
+
+### Meeting: Join Scenario - II
+![image-008](https://user-images.githubusercontent.com/5405553/160526133-bfdbd73a-95db-4be0-a5d1-74d263d14e77.jpg)
+
+Continuing from Meeting: Joining Scenario 1 process flow, consider a user in Europe wants to join Meeting-1. Following set of events will occur:
+- Steps 1,2, 3, 4, 5 and 6 are same as the previous flows.
+- When packet reaches Europe global router it looks up in Global Overlay Database and finds multiple global router providing Meeting-1 packets. At this point Europe global router can pick the nearest(least latency) global router providing Meeting-1 packets. But Europe global router will forward a copy of each packet(from European user) to both America and India global router.
+
+**NOTE:** This can be improved by using a multicast convergence algorithm explained later.
